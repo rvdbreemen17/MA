@@ -1,0 +1,200 @@
+"""Example automations and scripts for Money Assistant."""
+
+# ====================
+# BUDGET WARNINGS
+# ====================
+
+# Notify when any budget reaches 75%
+automation_budget_warning_75:
+  alias: "Budget Warning 75%"
+  trigger:
+    - platform: event
+      event_type: money_assistant_budget_warning
+  condition:
+    - condition: template
+      value_template: "{{ trigger.event.data.level == 'warning' }}"
+  action:
+    - service: notify.notify
+      data:
+        title: "📊 Budget Warning"
+        message: >
+          {{ trigger.event.data.category }} budget is at 75%!
+          Spent: ${{ trigger.event.data.spent | round(2) }}
+          Remaining: ${{ trigger.event.data.remaining | round(2) }}
+
+# Notify when any budget reaches 90%
+automation_budget_critical_90:
+  alias: "Budget Critical 90%"
+  trigger:
+    - platform: event
+      event_type: money_assistant_budget_warning
+  condition:
+    - condition: template
+      value_template: "{{ trigger.event.data.level == 'critical' }}"
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "⚠️ Budget Alert!"
+        message: >
+          {{ trigger.event.data.category }} budget is at 90%!
+          Only ${{ trigger.event.data.remaining | round(2) }} remaining!
+        data:
+          priority: high
+          ttl: 0
+
+# Notify when budget is exceeded
+automation_budget_exceeded:
+  alias: "Budget Exceeded"
+  trigger:
+    - platform: event
+      event_type: money_assistant_budget_warning
+  condition:
+    - condition: template
+      value_template: "{{ trigger.event.data.level == 'exceeded' }}"
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "🚨 Budget Exceeded!"
+        message: >
+          {{ trigger.event.data.category }} budget exceeded!
+          Over budget by: ${{ (trigger.event.data.spent - trigger.event.data.budget) | round(2) }}
+        data:
+          priority: high
+          color: red
+
+# ====================
+# MONTHLY SUMMARIES
+# ====================
+
+# Send monthly financial summary on the 1st of each month
+automation_monthly_summary:
+  alias: "Monthly Financial Summary"
+  trigger:
+    - platform: time
+      at: "09:00:00"
+  condition:
+    - condition: template
+      value_template: "{{ now().day == 1 }}"
+  action:
+    - service: notify.notify
+      data:
+        title: "💰 Monthly Financial Summary"
+        message: >
+          Last Month's Overview:
+          Income: ${{ states('sensor.monthly_income') | round(2) }}
+          Expenses: ${{ states('sensor.monthly_expenses') | round(2) }}
+          Net: ${{ states('sensor.monthly_net') | round(2) }}
+
+# ====================
+# SCRIPTS
+# ====================
+
+# Script to add a recurring monthly expense (e.g., rent)
+script_add_rent_payment:
+  alias: "Add Monthly Rent Payment"
+  sequence:
+    - service: money_assistant.add_expense
+      data:
+        amount: 1200.00
+        category: "Housing"
+        description: "Monthly rent payment"
+        bank_account: "Main Checking"
+        budget: "Housing"
+
+# Script to add salary income
+script_add_salary:
+  alias: "Add Monthly Salary"
+  sequence:
+    - service: money_assistant.add_income
+      data:
+        amount: 3500.00
+        category: "Salary"
+        description: "Monthly salary"
+        bank_account: "Main Checking"
+        budget: "Monthly Income"
+
+# Script to get financial overview
+script_financial_overview:
+  alias: "Get Financial Overview"
+  sequence:
+    - service: persistent_notification.create
+      data:
+        title: "Financial Overview"
+        message: >
+          **Monthly:**
+          Income: ${{ states('sensor.monthly_income') | round(2) }}
+          Expenses: ${{ states('sensor.monthly_expenses') | round(2) }}
+          Net: ${{ states('sensor.monthly_net') | round(2) }}
+          
+          **Yearly:**
+          Income: ${{ states('sensor.yearly_income') | round(2) }}
+          Expenses: ${{ states('sensor.yearly_expenses') | round(2) }}
+          Net: ${{ states('sensor.yearly_net') | round(2) }}
+          
+          **Total Balance:** ${{ states('sensor.net_balance') | round(2) }}
+
+# ====================
+# LOW BALANCE ALERTS
+# ====================
+
+# Alert when checking account balance is low
+automation_low_balance_alert:
+  alias: "Low Balance Alert"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.account_main_checking
+      below: 500
+  action:
+    - service: notify.mobile_app
+      data:
+        title: "💳 Low Balance Alert"
+        message: >
+          Your checking account balance is low: 
+          ${{ states('sensor.account_main_checking') | round(2) }}
+
+# ====================
+# SAVINGS GOALS
+# ====================
+
+# Track savings goal progress
+automation_savings_goal_update:
+  alias: "Savings Goal Progress"
+  trigger:
+    - platform: state
+      entity_id: sensor.account_savings
+  condition:
+    - condition: template
+      value_template: "{{ states('sensor.account_savings') | float > 0 }}"
+  action:
+    - service: input_number.set_value
+      data:
+        entity_id: input_number.savings_goal_progress
+        value: "{{ (states('sensor.account_savings') | float / 10000 * 100) | round(2) }}"
+
+# ====================
+# EXPENSE CATEGORIZATION HELPER
+# ====================
+
+# Voice assistant script to add expense
+script_voice_add_expense:
+  alias: "Voice Add Expense"
+  fields:
+    amount:
+      description: "Amount of expense"
+      example: 45.50
+    category:
+      description: "Category of expense"
+      example: "Groceries"
+    description:
+      description: "Description"
+      example: "Supermarket"
+  sequence:
+    - service: money_assistant.add_expense
+      data:
+        amount: "{{ amount }}"
+        category: "{{ category }}"
+        description: "{{ description }}"
+        bank_account: "Main Checking"
+    - service: tts.google_translate_say
+      data:
+        message: "Added {{ amount }} dollars to {{ category }}"

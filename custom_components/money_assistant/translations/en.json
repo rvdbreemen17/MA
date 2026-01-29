@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up Money Assistant",
+        "description": "Set up your personal finance management system",
+        "data": {
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "unknown": "Unexpected error occurred"
+    },
+    "abort": {
+      "already_configured": "Money Assistant is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Money Assistant Options",
+        "description": "Configure your Money Assistant settings"
+      }
+    }
+  }
+}

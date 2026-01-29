@@ -1,0 +1,387 @@
+# Describes the services for the Money Assistant integration
+
+add_income:
+  name: Add Income
+  description: Add a new income transaction
+  fields:
+    amount:
+      name: Amount
+      description: The income amount
+      required: true
+      example: 1500.00
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    category:
+      name: Category
+      description: Income category
+      required: true
+      example: "Salary"
+      selector:
+        select:
+          options:
+            - "Salary"
+            - "Freelance"
+            - "Investment"
+            - "Business"
+            - "Bonus"
+            - "Gift"
+            - "Other"
+    description:
+      name: Description
+      description: Transaction description
+      required: false
+      example: "Monthly salary"
+      selector:
+        text:
+    date:
+      name: Date
+      description: Transaction date (YYYY-MM-DD)
+      required: false
+      example: "2026-01-29"
+      selector:
+        date:
+    bank_account:
+      name: Bank Account
+      description: Bank account name
+      required: false
+      example: "Checking Account"
+      selector:
+        text:
+    budget:
+      name: Budget
+      description: Budget category
+      required: false
+      example: "Monthly Income"
+      selector:
+        text:
+
+add_expense:
+  name: Add Expense
+  description: Add a new expense transaction
+  fields:
+    amount:
+      name: Amount
+      description: The expense amount
+      required: true
+      example: 75.50
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    category:
+      name: Category
+      description: Expense category
+      required: true
+      example: "Groceries"
+      selector:
+        select:
+          options:
+            - "Housing"
+            - "Utilities"
+            - "Groceries"
+            - "Transportation"
+            - "Healthcare"
+            - "Insurance"
+            - "Entertainment"
+            - "Dining"
+            - "Shopping"
+            - "Education"
+            - "Travel"
+            - "Personal Care"
+            - "Subscriptions"
+            - "Debt Payment"
+            - "Savings"
+            - "Investment"
+            - "Other"
+    description:
+      name: Description
+      description: Transaction description
+      required: false
+      example: "Weekly groceries"
+      selector:
+        text:
+    date:
+      name: Date
+      description: Transaction date (YYYY-MM-DD)
+      required: false
+      example: "2026-01-29"
+      selector:
+        date:
+    bank_account:
+      name: Bank Account
+      description: Bank account name
+      required: false
+      example: "Checking Account"
+      selector:
+        text:
+    budget:
+      name: Budget
+      description: Budget category to allocate to
+      required: false
+      example: "Groceries"
+      selector:
+        text:
+
+add_budget:
+  name: Add Budget
+  description: Create a new budget category
+  fields:
+    category:
+      name: Category
+      description: Budget category name
+      required: true
+      example: "Groceries"
+      selector:
+        text:
+    monthly_amount:
+      name: Monthly Amount
+      description: Monthly budget amount
+      required: false
+      example: 500.00
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    yearly_amount:
+      name: Yearly Amount
+      description: Yearly budget amount
+      required: false
+      example: 6000.00
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    description:
+      name: Description
+      description: Budget description
+      required: false
+      example: "Monthly grocery budget"
+      selector:
+        text:
+
+add_bank_account:
+  name: Add Bank Account
+  description: Add a new bank account
+  fields:
+    account_name:
+      name: Account Name
+      description: Bank account name
+      required: true
+      example: "Main Checking"
+      selector:
+        text:
+    account_type:
+      name: Account Type
+      description: Type of bank account
+      required: false
+      example: "Checking"
+      selector:
+        select:
+          options:
+            - "Checking"
+            - "Savings"
+            - "Credit Card"
+            - "Cash"
+            - "Investment"
+            - "Other"
+    initial_balance:
+      name: Initial Balance
+      description: Starting balance
+      required: false
+      example: 1000.00
+      selector:
+        number:
+          step: 0.01
+          mode: box
+
+update_income:
+  name: Update Income
+  description: Update an existing income transaction
+  fields:
+    transaction_id:
+      name: Transaction ID
+      description: ID of the transaction to update
+      required: true
+      example: 1706486400.123456
+      selector:
+        number:
+          mode: box
+    amount:
+      name: Amount
+      description: The income amount
+      required: false
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    category:
+      name: Category
+      description: Income category
+      required: false
+      selector:
+        text:
+    description:
+      name: Description
+      description: Transaction description
+      required: false
+      selector:
+        text:
+    date:
+      name: Date
+      description: Transaction date (YYYY-MM-DD)
+      required: false
+      selector:
+        date:
+    bank_account:
+      name: Bank Account
+      description: Bank account name
+      required: false
+      selector:
+        text:
+    budget:
+      name: Budget
+      description: Budget category
+      required: false
+      selector:
+        text:
+
+update_expense:
+  name: Update Expense
+  description: Update an existing expense transaction
+  fields:
+    transaction_id:
+      name: Transaction ID
+      description: ID of the transaction to update
+      required: true
+      example: 1706486400.123456
+      selector:
+        number:
+          mode: box
+    amount:
+      name: Amount
+      description: The expense amount
+      required: false
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    category:
+      name: Category
+      description: Expense category
+      required: false
+      selector:
+        text:
+    description:
+      name: Description
+      description: Transaction description
+      required: false
+      selector:
+        text:
+    date:
+      name: Date
+      description: Transaction date (YYYY-MM-DD)
+      required: false
+      selector:
+        date:
+    bank_account:
+      name: Bank Account
+      description: Bank account name
+      required: false
+      selector:
+        text:
+    budget:
+      name: Budget
+      description: Budget category to allocate to
+      required: false
+      selector:
+        text:
+
+update_budget:
+  name: Update Budget
+  description: Update an existing budget
+  fields:
+    budget_id:
+      name: Budget ID
+      description: ID of the budget to update
+      required: true
+      example: 1706486400.123456
+      selector:
+        number:
+          mode: box
+    category:
+      name: Category
+      description: Budget category name
+      required: false
+      selector:
+        text:
+    monthly_amount:
+      name: Monthly Amount
+      description: Monthly budget amount
+      required: false
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    yearly_amount:
+      name: Yearly Amount
+      description: Yearly budget amount
+      required: false
+      selector:
+        number:
+          min: 0
+          step: 0.01
+          mode: box
+    description:
+      name: Description
+      description: Budget description
+      required: false
+      selector:
+        text:
+
+delete_income:
+  name: Delete Income
+  description: Delete an income transaction
+  fields:
+    transaction_id:
+      name: Transaction ID
+      description: ID of the transaction to delete
+      required: true
+      example: 1706486400.123456
+      selector:
+        number:
+          mode: box
+
+delete_expense:
+  name: Delete Expense
+  description: Delete an expense transaction
+  fields:
+    transaction_id:
+      name: Transaction ID
+      description: ID of the transaction to delete
+      required: true
+      example: 1706486400.123456
+      selector:
+        number:
+          mode: box
+
+delete_budget:
+  name: Delete Budget
+  description: Delete a budget
+  fields:
+    budget_id:
+      name: Budget ID
+      description: ID of the budget to delete
+      required: true
+      example: 1706486400.123456
+      selector:
+        number:
+          mode: box

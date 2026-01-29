@@ -1,0 +1,12 @@
+{
+  "domain": "money_assistant",
+  "name": "Money Assistant",
+  "codeowners": ["@moneyassistant"],
+  "config_flow": true,
+  "documentation": "https://github.com/moneyassistant/money_assistant",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/moneyassistant/money_assistant/issues",
+  "requirements": [],
+  "version": "1.0.0",
+  "dependencies": ["recorder"]
+}
