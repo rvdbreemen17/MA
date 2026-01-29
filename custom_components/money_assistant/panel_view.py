@@ -27,7 +27,7 @@ class PanelView(HomeAssistantView):
     
     async def get(self, request: web.Request) -> web.Response:  # noqa: ARG002
         """Serve the panel HTML page."""
-        html_path = Path(__file__).parent.parent / "www" / "panel.html"
+        html_path = Path(__file__).parent / "www" / "panel.html"
         
         if not html_path.exists():
             _LOGGER.error("Panel page not found: %s", html_path)
